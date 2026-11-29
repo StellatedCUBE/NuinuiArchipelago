@@ -1,4 +1,5 @@
 import { needsRoof } from './boss.js';
+import { InaClouds } from './bossEffects.js';
 
 function noSun(game) {
 	game.scene.sun = false;
@@ -16,6 +17,16 @@ function rmInaWater(game) {
 			delete game.scene.foreground[i + '_23'];
 		}
 	}
+}
+
+function bridgeClouds(alt) {
+	return game => {
+		if ((game.currentStage === 'holo_hq' && game.scene.currentSection.pos.x === 640) || game.currentStage === 'port-4') {
+			const clouds = game.scene.actors.find(a => a instanceof InaClouds);
+			if (clouds) clouds.alt = alt;
+			else game.scene.actors.unshift(new InaClouds);
+		}
+	};
 }
 
 function processWaterData(data) {
@@ -192,8 +203,8 @@ export function randomiseBGs(seed, mode) {
 				new Background('holo_hq', [layerImage('holo_hq_alt'), noSun, rmInaWater, drawPortWater(149)], true)
 			),
 			...pair(
-				new Background('heaven', [layerImage('heaven'), heavenForeground(false), drawPortWater(157)], false),
-				new Background('heaven', [layerImage('heaven_alt'), heavenForeground(true), water({filter: 'grayscale(.3) brightness(.6) hue-rotate(230deg)'}), drawPortWater(157)], true)
+				new Background('heaven', [layerImage('heaven'), heavenForeground(false), drawPortWater(157), bridgeClouds(false)], false),
+				new Background('heaven', [layerImage('heaven_alt'), heavenForeground(true), water({filter: 'grayscale(.3) brightness(.6) hue-rotate(230deg)'}), drawPortWater(157), bridgeClouds(true)], true)
 			),
 			new Background('mori', [layerImage('calli'), caveWater, water({alt: 1, filter: 'contrast(2) grayscale(.2) brightness(.8) hue-rotate(9deg)'})]),
 			new Background('kiara', [layerImage('kiara'), noSun, noRain, water({filter: 'brightness(.7) contrast(1.2)'})]),
@@ -236,6 +247,8 @@ let bossKill;
 
 addEventListener('sectionChanged', _ => bossKill = 0);
 addEventListener('afterGameUpdate', event => bossKill |= !!event.target.scene.bossKillEffect);
+
+//document.body.addEventListener('mousedown', _ => randomiseBGs());
 
 export function drawRandomBG(game, cx) {
 	const key = game.currentQuest !== 'maiden' && game.scene.underwater ? 'water' : game.currentQuest === 'nuinui' && game.currentStage === 'holo_hq' && game.scene.currentSection.pos.y ? {

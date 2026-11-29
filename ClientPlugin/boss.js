@@ -22,7 +22,8 @@ import {
 	FadeReveal,
 	BridgeLip,
 	RandomFubukiArenaManager,
-	Chloe
+	Chloe,
+	InaClouds
 } from "./bossEffects.js";
 import * as Feat from "./feat.js";
 
@@ -1809,6 +1810,7 @@ const bosses = {
 	},
 	Ina: {
 		setup: event => {
+			if (NNM.game.currentStage.startsWith('heaven')) NNM.game.scene.actors.unshift(new InaClouds);
 			if (NNM.game.currentQuest === 'maiden') NNM.game.scene.underwater = true;
 			if (/castle|holo_hq/.test(NNM.game.currentStage)) {
 				NNM.game.scene.background = NNM.game.scene.foreground;

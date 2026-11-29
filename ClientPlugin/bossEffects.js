@@ -908,3 +908,33 @@ export class BossCamera extends Actor {
 			game.scene.lockedViewPos.x = Math.min(Math.max((this.boss.pos.x + NNM.getPlayer().pos.x - game.width) >> 1, game.scene.currentSection.pos.x + this.p), game.scene.currentSection.pos.x + game.scene.currentSection.size.x - game.width - this.p);
 	}
 }
+
+export class InaClouds extends Actor {
+	o = 0;
+	
+	constructor() {
+		super(Vector2.zero, Vector2.zero);
+	}
+
+	#drawLine(game, cx, x, y, a) {
+		if (!game.scene.bossKillEffect) {
+			cx.globalAlpha = a;
+			const img = game.assets.images[(this.alt ?? game.scene.isAltColor) ? 'ts_heaven_alt' : 'ts_heaven'], finalWidth = 32 - (x & 31), offset = (game.currentStage === 'heaven') * (game.scene.view.pos.x - game.scene.currentSection.pos.x);
+			for (let i = 0; i < 20 * 16; i += 32) {
+				cx.drawImage(img, 10, 112, 32, 10, i + x - offset, y, 32, 10);
+				cx.drawImage(img, 16, 117, 32, 11, i + x - offset, y + 10, 32, 11);
+			}
+			cx.drawImage(img, 10, 112, finalWidth, 10, x + 20 * 16 - offset, y, finalWidth, 10);
+			cx.drawImage(img, 16, 117, 32, 11, x + 20 * 16 - offset, y + 10, 32, 11);
+			cx.globalAlpha = 1;
+		}
+	}
+
+	update = game => {
+		if (this !== game.scene.actors[0]) game.scene.actors = [this, ...game.scene.actors.filter(a => a !== this)];
+		this.o = (this.o + game.frameCount % 2) & 31;
+		game.scene.customDraw.push(game => this.#drawLine(game, game.ctx1, -this.o, 183, .95));
+	}
+
+	draw = (game, cx) => this.#drawLine(game, cx, this.o - 31, 178, .9, cx.translate(game.scene.view.pos.x, game.scene.view.pos.y));
+}
