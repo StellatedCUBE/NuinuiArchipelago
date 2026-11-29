@@ -1974,15 +1974,15 @@ const bosses = {
 	},
 	Towa: {
 		setup: event => {
-			if (NNM.game.currentQuest === 'maiden') {
-				event.bossActor = new Towa(new Vector2(game.scene.view.pos.x + 160 - 8, archipelagoState.arenaT - 16), 96)
-				while (!CollisionBox.intersectCollisions(event.bossActor, game.scene.currentSection.collisions).length)
-					event.bossActor.pos.y -= 16;
-				event.bossActor.pos.y += 16;
-				event.bossActor.icon = 1;
-				event.bossActor.phase = 'intro';
-				event.bossActor.isUpsideDown = true;
-				event.bossActor.setAnimation('crouch');
+			if (NNM.game.currentQuest !== 'nuinui') {
+				const boss = event.bossActor = new Towa(new Vector2((archipelagoState.arenaL + archipelagoState.arenaR) / 2 - 8, archipelagoState.arenaT - 16), 96)
+				while (!CollisionBox.intersectCollisions(boss, NNM.game.scene.currentSection.collisions).length)
+					boss.pos.y -= 16;
+				boss.pos.y += 16;
+				boss.icon = 1;
+				boss.phase = 'intro';
+				boss.isUpsideDown = true;
+				boss.setAnimation('crouch');
 			} else {
 				event.bossActor = new Bibi(new Vector2(archipelagoState.bossSpawnX, Infinity), 48);
 				event.bossActor.toFilter = true;
@@ -1995,6 +1995,7 @@ const bosses = {
 			(game, event) => {
 				if (NNM.game.currentQuest !== 'nuinui') {
 					game.scene.boss = event.bossActor;
+					game.scene.bossText ??= new LocaleElem(game, 'tokoyami_towa');
 					if (!(game.scene.warning = !event.bossActor.canDie)) {
 						event.index += event.next = 2;
 						event.bossActor.phase = 'idle';
