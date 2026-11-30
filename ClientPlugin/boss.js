@@ -2300,7 +2300,7 @@ const bosses = {
 					event.bossActor.__archipelagoRight = archipelagoState.arenaR - 32;
 					const box = { pos: { x: game.scene.currentSection.pos.x, y: archipelagoState.arenaB - 1 }, size: { x: game.scene.currentSection.size.x, y: 1} };
 					while (box.size.x > archipelagoState.arenaR - archipelagoState.arenaL) {
-						if (!CollisionBox.intersectCollisions({ pos: { x: game.scene.currentSection.pos.x, y: archipelagoState.arenaB - 1 }, size: { x: game.scene.currentSection.size.x, y: 1} }, game.scene.collisions).length) {
+						if (!CollisionBox.intersectCollisions(box, game.scene.collisions).length) {
 							event.bossActor.__archipelagoLeft = box.pos.x;
 							event.bossActor.__archipelagoRight = box.pos.x + box.size.x - 32;
 							break;
@@ -2406,7 +2406,7 @@ export function patchBosses() {
 				self.archipelagoState.scout((4 << 16) | id);
 				if (boss !== skip) {
 					const bossData = bosses[boss];
-					game.scene.starTimeLimit = (bossData.timeCoin || 60) + (extraTime || 0);
+					game.scene.starTimeLimit = id === 34 && boss === 'Dokuro' ? 120 : (bossData.timeCoin || 60) + (extraTime || 0);
 					game.scene.starHealthLimit = (bossData.healthCoin || 6) - 2 * (id === 43);
 					game.resetCpuKeys();
 					if (!playerControl) {

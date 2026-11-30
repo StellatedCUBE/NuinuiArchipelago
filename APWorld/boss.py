@@ -329,7 +329,7 @@ by_name = {boss.name.lower(): boss for boss in [
 	Boss('La+', Q_PRQ|Q_MMQ, None, 1, A_SINGLE_SCREEN - {NQ + 'Crystal Falls midboss'}, T_LONG | T_NEEDS_JUMP_OR_CUTLASS | T_BAD_DEBUT),
 	Boss('Koyodrill', Q_PRQ, {SHOTS[2], SHOTS[3]}, 3, A_SINGLE_SCREEN, T_LONG | T_NEEDS_JUMP | T_BAD_DEBUT),
 	Boss('Ghost Marine', Q_MMQ, None, 0, A_CAN_BE_ROOFED & A_SINGLE_SCREEN, T_BAD_DEBUT),
-	Boss('Dokuro', Q_MMQ, {SHOTS[3]}, 3, (A_FLOORED & A_SINGLE_SCREEN) - {NQ + 'Crystal Falls midboss'} - A_PRQ, 0, {SHOTS[2]}),
+	Boss('Dokuro', Q_MMQ, {SHOTS[3]}, 3, (A_FLOORED & A_SINGLE_SCREEN) - {NQ + 'Crystal Falls midboss'} - A_PRQ - (A_MMQ & A_ROOFED), 0, {SHOTS[2]}),
 ]}
 
 BOSSES_PH_WITHOUT_FEATHERS = ('Suisei', 'Marine', 'Iroha', 'Fubuki', 'Pekora')
