@@ -1432,7 +1432,7 @@ const bosses = {
 	},
 	Marine: {
 		setup: event => {
-			event.bossActor = new Marine(new Vector2(-64, -Infinity), 96);
+			event.bossActor = new Marine(new Vector2(0, -1e9), 96);
 			event.bossActor.__archipelago_xl = archipelagoState.arenaL + 8;
 			event.bossActor.__archipelago_xr = archipelagoState.arenaR - 24;
 			event.bossActor.__archipelago_t = 0;
@@ -1561,7 +1561,7 @@ const bosses = {
 	Suisei: {
 		setup: event => {
 			const x = archipelagoState.arenaId === 4 ? 24 * 16 + 8 : (archipelagoState.arenaL + archipelagoState.arenaR) >> 1;
-			event.bossActor = new Suisei(new Vector2(x - 8, -Infinity), 48, new Axe(new Vector2(x - 32, -Infinity)));
+			event.bossActor = new Suisei(new Vector2(x - 8, -1e9), 48, new Axe(new Vector2(x - 32, -1e9)));
 			NNM.game.scene.actors.push(event.bossActor.axe);
 			event.bossActor.phase = 'intro';
 		},
@@ -1930,7 +1930,7 @@ const bosses = {
 	},
 	Kanata: {
 		setup: event => {
-			const boss = event.bossActor = new Kanata(new Vector2(Infinity, Infinity), 64);
+			const boss = event.bossActor = new Kanata(new Vector2(0, -256), 64);
 			boss.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(event.bossActor, cb);
 			boss.phase = 'move';
 			boss.intro = true;
