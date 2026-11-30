@@ -479,6 +479,7 @@ NNM.code.insertAfterFirstMatchingLine('Ayame.update', 'this.isUpsideDown = ',
 	'if (self.archipelagoState && this.isUpsideDown && !this.vel.y && !CollisionBox.intersectCollisions({pos: this.pos.plus({x: 0, y: -16}), size: this.size}, game.scene.currentSection.collisions).length) this.pos.y -= 16;');
 NNM.code.insertBeforeFirstMatchingLine('Fubuki.update', "game.currentQuest === 'random'",
 	'if (self.archipelagoState) {if (self.archipelagoState.arenaOpenSides && (this.pos.x < self.archipelagoState.arenaL || this.pos.x > self.archipelagoState.arenaR - 16)) {this.vel.x *= -1; this.moveDir *= -1;}} else');
+NNM.code.insertAtStartOfScope('ParticleManager.sparkle_white', 'if (self.archipelagoState && "number" === typeof vel) return;');
 NNM.code.findReplaceAllLines('EvilNoel.takeHit', 'const damage = ', 'const damage = self.archipelagoState && game.currentQuest !== "nuinui" ? other.damage ?? 1 :');
 NNM.code.insertAfterFirstMatchingLine('EvilNoel.takeHit', "this.phase = 'defeated';", 'if (self.archipelagoState && game.currentQuest !== "nuinui") return;');
 NNM.code.insertAfterFirstMatchingLine('EvilNoel.defeatedPhase', 'this.vel.mult', 'if (self.archipelagoState && game.currentQuest !== "nuinui") return;');

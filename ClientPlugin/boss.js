@@ -1477,7 +1477,7 @@ const bosses = {
 		setup: event => {
 			let boss;
 			if (archipelagoState.bossSpawnX > archipelagoState.arenaTL && archipelagoState.bossSpawnX < archipelagoState.arenaTR - 16) {
-				boss = new Fubuki(new Vector2(archipelagoState.bossSpawnX, Infinity), 64);
+				boss = new Fubuki(new Vector2(archipelagoState.bossSpawnX, 1e5), 64);
 				boss.setAnimation('jump');
 			} else {
 				boss = new Fubuki(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
@@ -1497,7 +1497,7 @@ const bosses = {
 					const bottom = boat?.y + (137 - 32);
 					if (boss.canDie && !boss.health) {
 						boss.gravity = gravity;
-					} else if (boss.vel.y >= 0 && (boss.pos.y + boss.vel.y >= bottom || !boss.gravity) && boss.pos.y < 9e9) {
+					} else if (boss.vel.y >= 0 && (boss.pos.y + boss.vel.y >= bottom || !boss.gravity) && boss.pos.y < 1e5) {
 						boss.gravity = 0;
 						boss.vel = Vector2.zero;
 						boss.pos = new Vector2(boss.pos.x < 30 * 16 ? archipelagoState.bossSpawnX : archipelagoState.bossSpawnX + 176, bottom);
@@ -1529,7 +1529,7 @@ const bosses = {
 					event.bossActor.setAnimation('idle');
 					event.next = true;
 				}
-				else if (event.bossActor.pos.y === Infinity){
+				else if (event.bossActor.pos.y > 1e5){
 					event.bossActor.pos.y = archipelagoState.arenaT - 64;
 					event.bossActor.vel.y = 0;
 				}
