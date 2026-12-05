@@ -144,7 +144,6 @@ class FNNQWorld(World):
 			case 0: raise OptionError('At least one quest must be enabled')
 			case 1: self.single_quest = True
 			case _: self.single_quest = False
-		self.safety_nousagi = False
 		self.warned_about_plando = False
 		self.logical_bomb = False
 		self.restricted_items = False
@@ -175,7 +174,7 @@ class FNNQWorld(World):
 		self.filler = [(get_item(i), j) for i, j in self.filler]
 		self.filler_non_immediate = [f for f in self.filler if not f[0].immediate]
 
-		location_count = sum(location.id not in self.locked_items for location, _ in self.locations) - self.safety_nousagi
+		location_count = sum(location.id not in self.locked_items for location, _ in self.locations)
 
 		while len(self.items) > location_count:
 			filler = [item for item in self.items if item.class_ == ItemClassification.filler]
@@ -196,11 +195,6 @@ class FNNQWorld(World):
 					raise Exception('Not enough locations')
 				continue
 			self.items.remove(self.random.choice(filler))
-
-		if self.safety_nousagi:
-			location_count += 1
-			if not any(item.type == ItemCategory.NOUSAGI for item in self.items):
-				self.add_item(ItemCategory.NOUSAGI)
 
 		while len(self.items) < location_count:
 			self.add_item(self.get_filler_item_name())
@@ -246,14 +240,17 @@ class FNNQWorld(World):
 					goal_rule &= args[1]
 		self.set_completion_rule(goal_rule)
 	
-	def fill_hook(self, _, __, pool, locations):
-		try: location = self.get_location(get_location((LocationCategory.PACHINKO, 5)).name)
-		except KeyError: return
-		locations.remove(location)
-		try: item = next(i for i in pool if i.classification == ItemClassification.trap and i.game != GAME)
-		except StopIteration: item = next(i for i in pool if i.player == self.player and i.name == 'Nousagi')
-		location.place_locked_item(item)
-		pool.remove(item)
+	def fill_hook(self, _, __, pool, ___):
+		try:
+			pachinko = self.get_location(get_location((LocationCategory.PACHINKO, 0)).name)
+			ps_item = get_item(ItemCategory.ALT_PALETTE).name
+			trap_pool = [i for i in pool if i.classification == ItemClassification.trap and i.player != self.player and i.name != ps_item]
+			trap = self.random.choice(trap_pool)
+			trap = self.multiworld.worlds[trap.player].create_item(trap.name)
+			if trap.classification == ItemClassification.trap:
+				get_location((LocationCategory.PACHINKO, 5)).build(self, False, pachinko.parent_region).place_locked_item(trap)
+		except:
+			pass
 	
 	def fill_slot_data(self):
 		help_item = get_item(ItemCategory.HELP)

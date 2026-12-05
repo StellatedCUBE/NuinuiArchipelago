@@ -855,11 +855,12 @@ for (let line = 0, flag = 0;; line++) {
 }
 NNM.code.findReplaceAllLines('RANDOM_CASINO_EVENTS.3_2', '`bonus${this.reward}`', 'this.__archipelago?"__archipelago":`bonus${this.reward}`');
 NNM.code.insertAfterFirstMatchingLine('RANDOM_CASINO_EVENTS.3_2', 'slot.collisionFrame = 16;', 'let __archipelago; {%%SCOPE_PASS%% __archipelago = self.archipelagoState && f(slot)} if (__archipelago) {} else', {f: slot => {
-	if (slot.__archipelago) {
+	if (slot.__archipelago && (slot.type !== 'enemy' || archipelagoState.online[archipelagoState.scouts[slot.__archipelago]?.receiver.slot])) {
 		archipelagoState.check(slot.__archipelago, true);
 		itemTextParticle(slot, slot.__archipelago, null, true);
 		slot.__archipelago = null;
 	} else if (slot.type === 'enemy') {
+		archipelagoState.link.trap.send({trap_name: 'Nousakumo'});
 		return;
 	} else {
 		archipelagoState.getCrystals(slot.reward);

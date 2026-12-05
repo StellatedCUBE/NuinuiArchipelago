@@ -66,6 +66,7 @@ export class ArchipelagoState {
 	#pendingCausedEnemies = [];
 	#musicMap = {};
 	#sfxMap = {};
+	online = {};
 	bufferedHearts = 0;
 	casinoKey = Infinity;
 	nnqChars = 0;
@@ -136,10 +137,16 @@ export class ArchipelagoState {
 	async use(client) {
 		this.keyPrefix = `t${client.players.self.team}s${client.players.self.slot}\t`;
 		client.messages.on('message', (_, nodes) => this.chat.push(nodes.map(node => `<span style="${css(style(node, this))}">${xmlEsc(node.text)}</span>`).join('')));
+		client.messages.on('disconnected', (_, player) => this.online[player.slot] = false);
+		client.messages.on('connected', (_, player, tags) => ['TextOnly', 'Tracker', 'HintGame'].some(tag => tags.includes(tag)) || (this.online[player.slot] = true));
+		client.messages.on('itemSent', (_, item) => this.online[item.sender.slot] = true);
 
 		const slotId = 0|await client.storage.prepare(this.keyPrefix, -~(2e9*Math.random())).commit(true);
-		if (!slotId || (this.#id && this.#id !== slotId))
-			return client.socket.disconnect();
+		if (!slotId || (this.#id && this.#id !== slotId)) {
+			this.online = {};
+			client.socket.disconnect();
+			return;
+		}
 		this.#id = slotId;
 
 		if (!this.client) {
@@ -196,6 +203,7 @@ export class ArchipelagoState {
 				trap: new Link(this.keyPrefix, 'trap', 'TrapLink', ({trap_name, fnnq_enemy}) => {
 					if (+fnnq_enemy && fnnq_enemy >= 0 && fnnq_enemy < 10) this.#handleItem((19 << 8) | fnnq_enemy);
 					else if (trap_name === 'Summon Trap') this.#handleItem((19 << 8) | (random() * 10));
+					else if (trap_name === 'Nousakumo') this.#handleItem((19 << 8) | 3);
 					else if (trap_name === 'Ghost') this.#handleItem((19 << 8) | 2);
 					else if (trap_name === 'Tarr Trap') this.#handleItem((19 << 8) | 9);
 					else if (trap_name === "Fishin' Boo Trap") this.#handleItem((19 << 8) | 5);
@@ -283,6 +291,7 @@ export class ArchipelagoState {
 		if (!this.client) return;
 		
 		if (!this.client.authenticated && !this.reconnecting) {
+			this.online = {};
 			this.reconnecting = true;
 			setTimeout(this.reconnect, this.#reconnectTime, this);
 			this.#reconnectTime = Math.min(180000, Math.max(5000, this.#reconnectTime * 2));

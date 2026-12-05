@@ -232,7 +232,7 @@ export function patchEvents() {
 			event.__archipelago = new TextElem(game, ['a', 'p'], { lang: 'en', textAlign: 'center' });
 			event.coinGame.slots.forEach((slot, i) => {
 				const loc = i | (8 << 16);
-				slot.__archipelago = archipelagoState.checkAvailable(loc) && (slot.type !== 'enemy' || archipelagoState.scouts[loc]?.receiver.slot !== archipelagoState.client.players.self.slot) && loc;
+				slot.__archipelago = archipelagoState.checkAvailable(loc) && loc;
 			});
 			const oldSpawn = event.coinGame.spawnCoin.bind(event.coinGame);
 			event.coinGame.spawnCoin = x => archipelagoState.getCrystals(-1, oldSpawn(x));
