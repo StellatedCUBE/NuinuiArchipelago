@@ -513,8 +513,8 @@ NNM.code.insertBeforeFirstMatchingLine('Suisei.idlePhase', 'new Comet', _ => {
 		p1.x = l + ((random() * (r - l)) & ~15);
 	}
 });
-NNM.code.findReplaceAllLines('Polka.update', '(6 * 20 + 13) * 16', '(self.archipelagoState ? self.archipelagoState.arenaL + 1 : (6 * 20 + 13) * 16)');
-NNM.code.findReplaceAllLines('Polka.update', '(6 * 20 + 26) * 16', '(self.archipelagoState ? self.archipelagoState.arenaR - 17 : (6 * 20 + 26) * 16)');
+NNM.code.findReplaceAllLines('Polka.update', '(6 * 20 + 13) * 16', '(self.archipelagoState ? self.archipelagoState.arenaL : (6 * 20 + 13) * 16)');
+NNM.code.findReplaceAllLines('Polka.update', '(6 * 20 + 26) * 16', '(self.archipelagoState ? self.archipelagoState.arenaR - 16 : (6 * 20 + 26) * 16)');
 NNM.code.findReplaceAllLines('Polka.update', 'new Vector2((133 + 4 * i) * 16, 37 * 16)',
 	'self.archipelagoState&&![9,39].includes(self.archipelagoState.arenaId)?new Vector2(self.archipelagoState.arenaL+32+i*(self.archipelagoState.arenaR - self.archipelagoState.arenaL - 96)/3, self.archipelagoState.arenaT) : new Vector2((133 + 4 * i) * 16, 37 * 16)');
 NNM.code.findReplaceAllLines('Polka.update', 'new Vector2((133 + (i % 2 ? 12 : 0)) * 16, (38 + (i > 1 ? 5 : 0)) * 16)',
