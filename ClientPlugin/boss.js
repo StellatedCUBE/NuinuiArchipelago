@@ -1416,10 +1416,10 @@ const bosses = {
 	'Veiled Mori': calli(true),
 	Miko: {
 		setup: event => {
-			event.bossActor = new Miko(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 48);
-			event.bossActor.lookAt = a => event.bossActor.dir = CollisionBox.center(event.bossActor).x < a.x;
-			event.bossActor.setAnimation('idle');
-			event.bossActor.lookAt(CollisionBox.center(NNM.getPlayer()));
+			const boss = event.bossActor = new Miko(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 48);
+			boss.lookAt = a => boss.dir = CollisionBox.center(boss).x < a.x;
+			boss.setAnimation('idle');
+			boss.lookAt(CollisionBox.center(NNM.getPlayer()));
 		},
 		timeline: [
 			warn('sakura_miko', 3, 'sniper', 'elite_moonlight_scuffle', 0, 0, {
@@ -1432,14 +1432,14 @@ const bosses = {
 	},
 	Marine: {
 		setup: event => {
-			event.bossActor = new Marine(new Vector2(0, -1e9), 96);
-			event.bossActor.__archipelago_xl = archipelagoState.arenaL + 8;
-			event.bossActor.__archipelago_xr = archipelagoState.arenaR - 24;
-			event.bossActor.__archipelago_t = 0;
-			event.bossActor.phase = 'intro';
+			const boss = event.bossActor = new Marine(new Vector2(0, -1e9), 96);
+			boss.__archipelago_xl = archipelagoState.arenaL + 8;
+			boss.__archipelago_xr = archipelagoState.arenaR - 24;
+			boss.__archipelago_t = 0;
+			boss.phase = 'intro';
 			if ([18, 43].includes(archipelagoState.arenaId)) {
-				event.bossActor.__archipelago_xl += 40;
-				event.bossActor.__archipelago_xr -= 40;
+				boss.__archipelago_xl += 40;
+				boss.__archipelago_xr -= 40;
 				archipelagoState.arenaB += 16;
 			}
 		},
@@ -1461,10 +1461,10 @@ const bosses = {
 	},
 	Ayame: {
 		setup: event => {
-			event.bossActor = new Ayame(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 48);
-			event.bossActor.lookAt = a => event.bossActor.dir = CollisionBox.center(event.bossActor).x < a.x;
-			event.bossActor.setAnimation('idle');
-			event.bossActor.lookAt(CollisionBox.center(NNM.getPlayer()));
+			const boss = event.bossActor = new Ayame(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 48);
+			boss.lookAt = a => boss.dir = CollisionBox.center(boss).x < a.x;
+			boss.setAnimation('idle');
+			boss.lookAt(CollisionBox.center(NNM.getPlayer()));
 			archipelagoState.scout(45);
 		},
 		timeline: [
@@ -1627,13 +1627,13 @@ const bosses = {
 				y = archipelagoState.arenaB - 96,
 				q = (archipelagoState.arenaR - archipelagoState.arenaL) >> 2;
 			if (![4, 21, 23].includes(archipelagoState.arenaId)) NNM.game.scene.actors.push(new Throne(new Vector2(x - 40, archipelagoState.arenaB - 160)))
-			event.bossActor = new EvilMiko(new Vector2(x,
+			const boss = event.bossActor = new EvilMiko(new Vector2(x,
 				archipelagoState.arenaId === 4 ? 110 + Math.round(Math.cos(Math.floor(event.timelineFrame / 16) * (180 / Math.PI))) :
 				archipelagoState.arenaId === 21 ? archipelagoState.arenaB - 36 :
 				archipelagoState.arenaId === 23 ? archipelagoState.arenaB - 42 :
 				archipelagoState.arenaB - 48), 64);
-			event.bossActor.setAnimation(event.bossActor.phase = 'sit');
-			event.bossActor.posTargets = [
+			boss.setAnimation(boss.phase = 'sit');
+			boss.posTargets = [
 				new Vector2(archipelagoState.arenaL - 8 + q, y),
 				new Vector2(archipelagoState.arenaL - 8 + q * 2, y),
 				new Vector2(archipelagoState.arenaL - 8 + q * 3, y)
@@ -1672,13 +1672,13 @@ const bosses = {
 	},
 	Flare: {
 		setup: event => {
-			event.bossActor = new(archipelagoState.arenaTR && !NNM.game.currentStage.includes('falls') ?
+			const boss = event.bossActor = new(archipelagoState.arenaTR && !NNM.game.currentStage.includes('falls') ?
 				(NNM.game.scene.starTimeLimit = 60, NNM.game.scene.starHealthLimit = 6, EvilFlare) : FlareBoss)(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
-			event.bossActor.lookAt = a => event.bossActor.dir = CollisionBox.center(event.bossActor).x < a.x;
-			event.bossActor.lookAt(NNM.getPlayer().pos);
-			event.bossActor.dir ^= 1;
-			event.bossActor.setAnimation('back');
-			event.bossActor.phase = 'back';
+			boss.lookAt = a => boss.dir = CollisionBox.center(boss).x < a.x;
+			boss.lookAt(NNM.getPlayer().pos);
+			boss.dir ^= 1;
+			boss.setAnimation('back');
+			boss.phase = 'back';
 		},
 		timeline: [
 			warn('shiranui_flare', 0, 'idle', null, 30, 0, {
@@ -1742,11 +1742,11 @@ const bosses = {
 	Kiara: {
 		setup: event => {
 			//NNM.game.scene.actors.push(new KiaraFire(
-			event.bossActor = new Kiara(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64)
+			const boss = event.bossActor = new Kiara(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64)
 			//));
-			event.bossActor.lookAt = a => event.bossActor.dir = CollisionBox.center(event.bossActor).x < a.x;
-			event.bossActor.lookAt(NNM.getPlayer().pos);
-			event.bossActor.setAnimation('idle');
+			boss.lookAt = a => boss.dir = CollisionBox.center(boss).x < a.x;
+			boss.lookAt(NNM.getPlayer().pos);
+			boss.setAnimation('idle');
 		},
 		timeline: [
 			warn('takanashi_kiara', 1, 'idle', null, 60, 0, {
@@ -1767,11 +1767,11 @@ const bosses = {
 	Mori: calli(false),
 	Gura: {
 		setup: event => {
-			event.bossActor = new Gura(new Vector2(-1e5, 16 + (archipelagoState.guraY = Math.max(archipelagoState.arenaT + 16, archipelagoState.arenaB - 144))), 64);
-			event.bossActor.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(event.bossActor, cb);
-			event.bossActor.phase = 'move';
-			event.bossActor.phaseBuffer = -Infinity;
-			event.bossActor.intro = true;
+			const boss = event.bossActor = new Gura(new Vector2(-1e5, 16 + (archipelagoState.guraY = Math.max(archipelagoState.arenaT + 16, archipelagoState.arenaB - 144))), 64);
+			boss.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(boss, cb);
+			boss.phase = 'move';
+			boss.phaseBuffer = -Infinity;
+			boss.intro = true;
 		},
 		timeline: [
 			(game, event) => event.next = game.frameCount > sectionChange + 18 && (!game.scene.lockedViewPos || game.scene.lockedViewPos.x === game.scene.view.pos.x),
@@ -1834,11 +1834,11 @@ const bosses = {
 			warn('ninomae_inanis', 1, 'idle', null, 30, 0, {
 				'0': event => {
 					NNM.game.playBGM('ina');
-					event.bossActor = new Ina(new Vector2(archipelagoState.arenaL + ({ heaven: 40, falls: 72, castle: -48, holo_hq: -64 }[NNM.game.currentStage.split('-')[0]]), NNM.game.scene.currentSection.pos.y + NNM.game.scene.currentSection.size.y), 64);
-					event.bossActor.posTarget = event.bossActor.pos.plus({ x: 0, y: -5 * 16 });
-					event.bossActor.setAnimation('idle');
-					event.bossActor.dir = true;
-					NNM.game.scene.actors.push(event.bossActor);
+					const boss=event.bossActor=new Ina(new Vector2(archipelagoState.arenaL + ({ heaven: 40, falls: 72, castle: -48, holo_hq: -64 }[NNM.game.currentStage.split('-')[0]]), NNM.game.scene.currentSection.pos.y + NNM.game.scene.currentSection.size.y), 64);
+					boss.posTarget = boss.pos.plus({ x: 0, y: -5 * 16 });
+					boss.setAnimation('idle');
+					boss.dir = true;
+					NNM.game.scene.actors.push(boss);
 					for (const [x, y] of [
 						[-40, 8],
 						[-24, 0],
@@ -1847,7 +1847,7 @@ const bosses = {
 						[archipelagoState.arenaId === 22 ? 40 : 24, 0],
 						[archipelagoState.arenaId === 22 ? 56 : 40, 8]
 					]) {
-						const tentacle = new Tentacle(event.bossActor.pos.plus({x, y}));
+						const tentacle = new Tentacle(boss.pos.plus({x, y}));
 						tentacle.posTarget = tentacle.pos.plus({ x: 0, y: -64 });
 						NNM.game.scene.actors.push(tentacle);
 					}
@@ -1894,12 +1894,12 @@ const bosses = {
 	},
 	Ame: {
 		setup: event => {
-			event.bossActor = new Ame(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
-			event.bossActor.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(event.bossActor, cb);
-			event.bossActor.setAnimation(NNM.game.scene.ameReset ? 'smug' : 'intro');
-			event.bossActor.lookAt = a => event.bossActor.dir = CollisionBox.center(event.bossActor).x < a.x;
-			event.bossActor.lookAt(NNM.getPlayer().pos);
-			event.bossActor.dir ^= 1;
+			const boss = event.bossActor = new Ame(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
+			boss.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(boss, cb);
+			boss.setAnimation(NNM.game.scene.ameReset ? 'smug' : 'intro');
+			boss.lookAt = a => boss.dir = CollisionBox.center(boss).x < a.x;
+			boss.lookAt(NNM.getPlayer().pos);
+			boss.dir ^= 1;
 			archipelagoState.scout(44);
 		},
 		timeline: [
@@ -2057,15 +2057,15 @@ const bosses = {
 					game.scene.bossText = new LocaleElem(game, 'tokoyami_towa');
 					NNM.getPlayer().dir = event.bossActor.pos.x > NNM.getPlayer().pos.x;
 				} else if (!event.timelineFrame) {
-					event.bossActor = new Towa(new Vector2(game.scene.view.pos.x + 160 - 8, archipelagoState.arenaT - 16), 96)
-					while (!CollisionBox.intersectCollisions(event.bossActor, game.scene.currentSection.collisions).length)
-						event.bossActor.pos.y -= 16;
-					event.bossActor.pos.y += 16;
-					event.bossActor.icon = 1;
-					event.bossActor.phase = 'intro';
-					event.bossActor.isUpsideDown = true;
-					event.bossActor.setAnimation('crouch');
-					game.scene.actors.unshift(event.bossActor);
+					const boss = event.bossActor = new Towa(new Vector2(game.scene.view.pos.x + 160 - 8, archipelagoState.arenaT - 16), 96)
+					while (!CollisionBox.intersectCollisions(boss, game.scene.currentSection.collisions).length)
+						boss.pos.y -= 16;
+					boss.pos.y += 16;
+					boss.icon = 1;
+					boss.phase = 'intro';
+					boss.isUpsideDown = true;
+					boss.setAnimation('crouch');
+					game.scene.actors.unshift(boss);
 				}
 			},
 			fight([Bibi, BibiFire, Bullet], true)
@@ -2073,17 +2073,17 @@ const bosses = {
 	},
 	Robot: {
 		setup: event => {
-			event.bossActor = new RobotBoss(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 32);
-			event.bossActor.frameCount = 120;
-			event.bossActor.lookAt(CollisionBox.center(NNM.getPlayer()));
+			const boss = event.bossActor = new RobotBoss(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 32);
+			boss.frameCount = 120;
+			boss.lookAt(CollisionBox.center(NNM.getPlayer()));
 
 			if ([16, 34].includes(archipelagoState.arenaId)) {
-				event.bossActor.__archipelagoTargets = [
+				boss.__archipelagoTargets = [
 					new Vector2(archipelagoState.arenaR - 160, archipelagoState.arenaB - 32),
 					new Vector2(archipelagoState.arenaR - 32, archipelagoState.arenaB - 32)
 				];
 			} else if (archipelagoState.arenaId === 23) {
-				event.bossActor.__archipelagoTargets = [
+				boss.__archipelagoTargets = [
 					new Vector2(archipelagoState.arenaL + 4, archipelagoState.arenaB - 48),
 					new Vector2(archipelagoState.arenaR - archipelagoState.bossSpawnX + archipelagoState.arenaL - 16, archipelagoState.arenaB - 32),
 					new Vector2((archipelagoState.arenaL + archipelagoState.arenaR - 16) >> 1, archipelagoState.arenaB - 48),
@@ -2091,7 +2091,7 @@ const bosses = {
 					new Vector2(archipelagoState.arenaR - 20, archipelagoState.arenaB - 48)
 				];
 			} else if (archipelagoState.arenaId !== 21) {
-				event.bossActor.__archipelagoTargets = [
+				boss.__archipelagoTargets = [
 					new Vector2(archipelagoState.arenaL + 16, archipelagoState.arenaB - 32),
 					new Vector2((archipelagoState.arenaL + archipelagoState.arenaR - 16) >> 1, archipelagoState.arenaB - 32 * (archipelagoState.arenaId !== 37)),
 					new Vector2(archipelagoState.arenaR - 32, archipelagoState.arenaB - 32)
@@ -2114,9 +2114,9 @@ const bosses = {
 	},
 	Lui: {
 		setup: event => {
-			event.bossActor = new Lui(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
-			event.bossActor.lookAt(NNM.getPlayer().pos);
-			event.bossActor.animation = 'cool';
+			const boss = event.bossActor = new Lui(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
+			boss.lookAt(NNM.getPlayer().pos);
+			boss.animation = 'cool';
 		},
 		timeline: [
 			warn('takane_lui', 14, 'idle', 'dummy_th000', 30),
@@ -2183,10 +2183,10 @@ const bosses = {
 	},
 	'La+': {
 		setup: event => {
-			event.bossActor = new Laplus(new Vector2(archipelagoState.bossSpawnX, NNM.game.scene.currentSection.pos.y - 64), 64);
-			event.bossActor.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(event.bossActor, cb);
-			event.bossActor.__archipelagoLaserBottom = [16, 18, 34, 43].includes(archipelagoState.arenaId) ? NNM.game.scene.view.pos.y + 192 : archipelagoState.arenaB;
-			event.bossActor.setAnimation('idle');
+			const boss = event.bossActor = new Laplus(new Vector2(archipelagoState.bossSpawnX, NNM.game.scene.currentSection.pos.y - 64), 64);
+			boss.checkHit = (_, cb) => !(cb instanceof Aircon) && CollisionBox.intersects(boss, cb);
+			boss.__archipelagoLaserBottom = [16, 18, 34, 43].includes(archipelagoState.arenaId) ? NNM.game.scene.view.pos.y + 192 : archipelagoState.arenaB;
+			boss.setAnimation('idle');
 			const above = { pos: { x: NNM.game.scene.currentSection.pos.x, y: NNM.game.scene.currentSection.pos.y - NNM.game.height }, size: NNM.game.scene.view.size };
 			event.canPanUp = ![0, 4].includes(archipelagoState.arenaId) && !CollisionBox.intersectCollisions(above, NNM.game.scene.sections).length && ![...Object.keys(NNM.game.scene.foreground), ...Object.keys(NNM.game.scene.background)].some(key => {
 				const [sx, sy] = key.split('_');
@@ -2217,24 +2217,24 @@ const bosses = {
 	Koyodrill: {
 		timeline: [
 			(game, event) => {
-				event.next = event.bossActor = new Koyodrill(new Vector2(archipelagoState.bossSpawnX, Math.max(archipelagoState.arenaB, NNM.game.scene.currentSection.pos.y + 192) + 32), archipelagoState.arenaId === 4 ? 32 : 96);
-				event.bossActor.angle = Math.PI / -2;
-				event.bossActor.targetPos = new Vector2(event.bossActor.pos.x + 8, Math.max(archipelagoState.arenaB - 6 * 16, archipelagoState.arenaT + 48));
-				event.bossActor.checkHit = (_, cb) => !(cb instanceof Aircon) && event.bossActor.phase !== 'defeated' && CollisionBox.intersects(event.bossActor, cb);
-				event.bossActor.blackoutObject = true;
-				game.scene.actors.push(event.bossActor);
+				const boss = event.bossActor = new Koyodrill(new Vector2(archipelagoState.bossSpawnX, Math.max(archipelagoState.arenaB, NNM.game.scene.currentSection.pos.y + 192) + 32), archipelagoState.arenaId === 4 ? 32 : 96);
+				boss.angle = Math.PI / -2;
+				boss.targetPos = new Vector2(boss.pos.x + 8, Math.max(archipelagoState.arenaB - 6 * 16, archipelagoState.arenaT + 48));
+				boss.checkHit = (_, cb) => !(cb instanceof Aircon) && boss.phase !== 'defeated' && CollisionBox.intersects(boss, cb);
+				event.next = boss.blackoutObject = true;
+				game.scene.actors.push(boss);
 				for (let i = 0; i < 12; i++) {
-					const bodyPart = new KoyodrillBody(event.bossActor.pos.plus(new Vector2(0, 16 * (i + 1))), event.bossActor);
-					bodyPart.checkHit = (_, cb) => !(cb instanceof Aircon) && event.bossActor.phase !== 'defeated' && CollisionBox.intersects(bodyPart, cb);
-					event.bossActor.bodyParts.push(bodyPart);
+					const bodyPart = new KoyodrillBody(boss.pos.plus(new Vector2(0, 16 * (i + 1))), boss);
+					bodyPart.checkHit = (_, cb) => !(cb instanceof Aircon) && boss.phase !== 'defeated' && CollisionBox.intersects(bodyPart, cb);
+					boss.bodyParts.push(bodyPart);
 					game.scene.actors.push(bodyPart);
 				}
 				const bridge = game.scene.actors.find(a => a instanceof Bridge);
 				if (bridge) {
-					const old = event.bossActor.update;
-					event.bossActor.update = game => {
+					const old = boss.update;
+					boss.update = game => {
 						old(game);
-						bridge.destroy(game, event.bossActor);
+						bridge.destroy(game, boss);
 					};
 				}
 			},
@@ -2252,16 +2252,16 @@ const bosses = {
 	},
 	'Ghost Marine': {
 		setup: event => {
-			event.bossActor = new MarineGhost(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
-			event.bossActor.lookAt(NNM.getPlayer().pos);
-			event.bossActor.animation = 'charge';
-			const weapon = new Bullet(event.bossActor.pos, Vector2.zero, event.bossActor);
+			const boss = event.bossActor = new MarineGhost(new Vector2(archipelagoState.bossSpawnX, archipelagoState.arenaB - 32), 64);
+			boss.lookAt(NNM.getPlayer().pos);
+			boss.animation = 'charge';
+			const weapon = new Bullet(boss.pos, Vector2.zero, boss);
 			weapon.isGhostWeapon = true;
 			weapon.angle = 0;
 			weapon.floatsAround = true;
 			weapon.followGhost = true;
 			NNM.game.scene.actors.push(weapon);
-			event.bossActor.weapon = weapon;
+			boss.weapon = weapon;
 		},
 		timeline: [
 			(game, event) => {
@@ -2282,27 +2282,27 @@ const bosses = {
 		timeline: [
 			(game, event) => {
 				if (game.frameCount > sectionChange + 18 && (!game.scene.lockedViewPos || game.scene.lockedViewPos.x === game.scene.view.pos.x)) {
-					event.bossActor = new Gashadokuro(game.scene.view.pos.plus({ x: 8.5 * 16, y: 192 }), 96);
-					event.bossActor.lookAt(NNM.getPlayer().pos);
+					const boss = event.bossActor = new Gashadokuro(game.scene.view.pos.plus({ x: 8.5 * 16, y: 192 }), 96);
+					boss.lookAt(NNM.getPlayer().pos);
 
-					event.bossActor.leftHand = new DokuroHand(Vector2.zero, event.bossActor, event.bossActor.pos.plus({ x: -32, y: 16 }));
-					event.bossActor.leftHand.pos = event.bossActor.leftHand.targetPos;
-					event.bossActor.leftHand.dir.x = -1;
+					boss.leftHand = new DokuroHand(Vector2.zero, boss, boss.pos.plus({ x: -32, y: 16 }));
+					boss.leftHand.pos = boss.leftHand.targetPos;
+					boss.leftHand.dir.x = -1;
 
-					event.bossActor.rightHand = new DokuroHand(Vector2.zero, event.bossActor, event.bossActor.pos.plus({ x: 32, y: 16 }));
-					event.bossActor.rightHand.pos = event.bossActor.rightHand.targetPos;
-					event.next = event.bossActor.rightHand.dir.x = 1;
+					boss.rightHand = new DokuroHand(Vector2.zero, boss, boss.pos.plus({ x: 32, y: 16 }));
+					boss.rightHand.pos = boss.rightHand.targetPos;
+					event.next = boss.rightHand.dir.x = 1;
 
-					game.scene.actors.unshift(event.bossActor, event.bossActor.leftHand, event.bossActor.rightHand);
-					event.bossActor.updateHandTargets(event.bossActor);
+					game.scene.actors.unshift(boss, boss.leftHand, boss.rightHand);
+					boss.updateHandTargets(boss);
 
-					event.bossActor.__archipelagoLeft = archipelagoState.arenaL;
-					event.bossActor.__archipelagoRight = archipelagoState.arenaR - 32;
+					boss.__archipelagoLeft = archipelagoState.arenaL;
+					boss.__archipelagoRight = archipelagoState.arenaR - 32;
 					const box = { pos: { x: game.scene.currentSection.pos.x, y: archipelagoState.arenaB - 1 }, size: { x: game.scene.currentSection.size.x, y: 1} };
 					while (box.size.x > archipelagoState.arenaR - archipelagoState.arenaL) {
 						if (!CollisionBox.intersectCollisions(box, game.scene.collisions).length) {
-							event.bossActor.__archipelagoLeft = box.pos.x;
-							event.bossActor.__archipelagoRight = box.pos.x + box.size.x - 32;
+							boss.__archipelagoLeft = box.pos.x;
+							boss.__archipelagoRight = box.pos.x + box.size.x - 32;
 							break;
 						}
 						box.pos.x += 16;
